@@ -1,0 +1,7 @@
+cluster,name,mean_silhouette,negative_share
+1,Skilled trades and transport,0.3175053246986817,0.0
+2,Service and manual work,0.2609566847630336,0.061855670103092786
+3,"Care, teaching and public service",0.21741344159306097,0.10483870967741936
+4,Managers and supervisors,0.26309656434568945,0.0
+5,Technical and computing,0.216035584643385,0.06666666666666667
+6,"Office, sales and customer service",0.17712088984376648,0.15384615384615385
