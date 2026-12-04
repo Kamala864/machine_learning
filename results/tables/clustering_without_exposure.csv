@@ -1,0 +1,7 @@
+cluster,name,1,2,3,4,5,6,kept_together
+1,Skilled trades and transport,177,0,1,4,10,0,0.921875
+2,Service and manual work,12,149,0,0,32,1,0.7680412371134021
+3,"Care, teaching and public service",0,0,76,2,46,0,0.6129032258064516
+4,Managers and supervisors,0,0,0,3,0,77,0.9625
+5,Technical and computing,0,0,0,59,0,1,0.9833333333333333
+6,"Office, sales and customer service",1,21,7,6,28,2,0.4307692307692308
