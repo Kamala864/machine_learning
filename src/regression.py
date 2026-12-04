@@ -181,17 +181,16 @@ def effect_chart(ax, table):
     ax.grid(axis="y", visible=False)
 
 
-fig, ax = plt.subplots(figsize=(10, 4.8))
+fig, ax = plt.subplots(figsize=(12, 5))
 effect_chart(ax, main)
 ax.set_xlabel("effect of +0.1 AI exposure on 3-year employment change (log points ×100), with 95% CI")
-show(fig, "exposure_effect", "More AI exposure goes with slower employment growth after ChatGPT (orange) than before (blue)")
-
-fig, ax = plt.subplots(figsize=(10, 4.8))
+show(fig, "exposure_effect", "More AI exposure goes with slower employment growth in 2022-25 (orange), and partly already in 2016-19 (blue)")
+fig, ax = plt.subplots(figsize=(12, 5))
 effect_chart(ax, wage)
 ax.set_xlabel("effect of +0.1 AI exposure on 3-year median wage change (log points ×100), with 95% CI")
 show(fig, "wage_effect", "Exposed jobs had slightly slower wage growth after ChatGPT (orange), but already did before (blue)")
 
-fig, axes = plt.subplots(1, 2, figsize=(12, 4.5), sharey=False)
+fig, axes = plt.subplots(1, 2, figsize=(12, 5), sharey=False)
 for ax, outcome in zip(axes, ["Employment", "Wages"]):
     g = groups[groups["outcome"] == outcome]
     x = np.arange(3)
