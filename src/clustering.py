@@ -315,7 +315,7 @@ def change_by_cluster(kept_jobs, rounds=1000):
 def plot_clusters(kept_jobs):
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.5))
     views = [
-        (CLUSTER[2], CLUSTER[3], "skill PC1 (hands-on = thinking and judgment)", "skill PC2 (low = equipment and troubleshooting work)"),
+        (CLUSTER[2], CLUSTER[3], "skill PC1 (low = hands-on, high = thinking and judgment)", "skill PC2 (low = equipment and troubleshooting work)"),
         (CLUSTER[1], CLUSTER[0], "log median wage 2022", "AI exposure"),
     ]
     for ax, (x, y, x_label, y_label) in zip(axes, views):
