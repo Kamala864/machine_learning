@@ -111,6 +111,22 @@ def describe_clusters(kept_jobs):
     return profile
 
 
+# which skills each PC is made of (correlation of each skill with the PC)
+def pc_loadings(kept_jobs, top=3):
+    skills = [col for col in kept_jobs.columns if col.startswith("skill_")]
+    results = []
+    for pc in CLUSTER[2:]:
+        corr = kept_jobs[skills].corrwith(kept_jobs[pc]).sort_values()
+        high = corr[-top:][::-1]
+        low = corr[:top]
+        results.append({
+            "component": pc,
+            "high_end": ", ".join(f"{s.replace('skill_', '')} ({r:.2f})" for s, r in high.items()),
+            "low_end": ", ".join(f"{s.replace('skill_', '')} ({r:.2f})" for s, r in low.items()),
+        })
+    return pd.DataFrame(results)
+
+
 # print the largest occupations in each cluster, that we used to name the clusters
 def biggest_jobs(kept_jobs, n=5):
     for c, jobs in kept_jobs.groupby("cluster"):
@@ -187,7 +203,10 @@ def fuzzy_c_means(scaled, c, m, start, max_iter=500, tol=1e-6):
         u = u_new
         if change < tol:
             break
-    objective = ((u ** m) * dist ** 2).sum()
+    um = u ** m
+    v = (um.T @ scaled) / um.sum(axis=0)[:, None]
+    dist = np.fmax(np.linalg.norm(scaled[:, None, :] - v[None, :, :], axis=2), 1e-10)
+    objective = (um * dist ** 2).sum()
     return u, v, objective, step + 1
 
 def closest_center_gap(v):
@@ -296,7 +315,7 @@ def change_by_cluster(kept_jobs, rounds=1000):
 def plot_clusters(kept_jobs):
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.5))
     views = [
-        (CLUSTER[2], CLUSTER[3], "skill PC1 (hands-on -> thinking and judgment)", "skill PC2 (equipment -> people and service)"),
+        (CLUSTER[2], CLUSTER[3], "skill PC1 (hands-on = thinking and judgment)", "skill PC2 (low = equipment and troubleshooting work)"),
         (CLUSTER[1], CLUSTER[0], "log median wage 2022", "AI exposure"),
     ]
     for ax, (x, y, x_label, y_label) in zip(axes, views):
@@ -363,6 +382,11 @@ if __name__ == "__main__":
     print(profile.round(2).to_string())
     profile.to_csv(TABLES / "clustering_profile.csv")
     biggest_jobs(kept_jobs)
+
+    loadings = pc_loadings(kept_jobs)
+    print("\nSkills most tied to each PC (correlation):")
+    print(loadings.to_string(index=False))
+    loadings.to_csv(TABLES / "clustering_pc_loadings.csv", index=False)
 
     # stability of the final model
     stability = check_stability(scaled, km)

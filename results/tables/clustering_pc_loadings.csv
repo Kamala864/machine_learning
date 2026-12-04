@@ -1,0 +1,5 @@
+component,high_end,low_end
+pc1,"active_learning (0.93), speaking (0.93), critical_thinking (0.93)","equipment_maintenance (-0.53), operation_and_control (-0.52), repairing (-0.51)"
+pc2,"service_orientation (0.25), social_perceptiveness (0.21), negotiation (0.12)","quality_control_analysis (-0.87), troubleshooting (-0.85), equipment_selection (-0.83)"
+pc3,"programming (0.46), science (0.42), reading_comprehension (0.26)","management_of_material_resources (-0.47), management_of_financial_resources (-0.46), coordination (-0.43)"
+pc4,"management_of_financial_resources (0.49), management_of_material_resources (0.40), programming (0.37)","social_perceptiveness (-0.27), instructing (-0.26), equipment_maintenance (-0.26)"
